@@ -1,0 +1,235 @@
+/* Background Image */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-image: url('library-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: rgba(255,255,255,0.85);
+    background-blend-mode: overlay;
+    min-height: 100vh;
+}
+
+/* Make boxes semi-transparent */
+.box, .header, .book-card {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.box {
+    padding: 20px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+/* Inputs and buttons */
+input, select, button {
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* All buttons base style */
+button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+/* Books grid */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* Book card */
+.book-card {
+    padding: 15px;
+    border-left: 4px solid #4a90e2;
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.book-card h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.book-card p {
+    margin: 5px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Status badges */
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.borrowed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Book action buttons */
+.book-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.book-actions button {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+    flex: 1;
+    text-align: center;
+}
+
+/* ===== BUTTON COLOR THEME ===== */
+/* Primary actions (Add, Search, Save, Login, Register) */
+#adminPanel button,
+.search-box button,
+button[onclick*="updateBook"],
+button[onclick*="addBook"],
+button[onclick*="searchBooks"],
+button[onclick*="loadBooks"],
+button[onclick*="login"],
+button[onclick*="register"] {
+    background: #4a90e2; /* Main blue */
+}
+
+/* Edit button - Complementary blue */
+.edit-btn {
+    background: #3498db; /* Lighter blue */
+}
+
+/* Delete button - Warning red */
+.delete-btn {
+    background: #e74c3c; /* Red */
+}
+
+/* Borrow button - Success green */
+.borrow-btn {
+    background: #27ae60; /* Green */
+}
+
+/* Return button - Purple for special action */
+.return-btn {
+    background: #9b59b6; /* Purple */
+}
+
+/* Logout button - Neutral gray */
+.logout-btn {
+    background: #7f8c8d; /* Gray */
+    padding: 8px 16px;
+    width: auto;
+}
+
+/* Cancel button */
+button[onclick*="closeEdit"] {
+    background: #95a5a6; /* Light gray */
+}
+
+/* Modal styles */
+#editModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+#editModal .box {
+    width: 400px;
+    max-width: 90%;
+}
+
+/* Footer text */
+#loginScreen p,
+#appScreen > div:last-child {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+}

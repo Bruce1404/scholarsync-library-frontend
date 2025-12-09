@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ScholarSync Library System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div style="text-align:center; margin-bottom:30px">
+            <!-- Logo - FIXED: .jpg not .png -->
+            <img src="library-logo.jpg" alt="Library Logo" 
+                 style="height:80px; width:auto; margin-bottom:10px">
+            <h1 style="color:#2c3e50; margin-bottom:5px">📚 ScholarSync</h1>
+            <h3 style="color:#666; margin-top:0">University Library System</h3>
+        </div>
+        
+        <div class="box">
+            <h3>Login</h3>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+            
+            <h3>Register New User</h3>
+            <input type="text" id="registerName" placeholder="Full Name">
+            <input type="email" id="registerEmail" placeholder="Email">
+            <input type="password" id="registerPassword" placeholder="Password">
+            <select id="registerRole">
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+            </select>
+            <button onclick="register()">Register</button>
+        </div>
+        
+        <p style="text-align:center;color:#666;font-size:14px;margin-top:20px">
+            ScholarSync Library System | Test: admin@library.com / admin123
+        </p>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="appScreen" style="display:none">
+        <!-- Header with Logo - FIXED: .jpg not .png -->
+        <div class="header">
+            <div style="display:flex; align-items:center; gap:15px">
+                <img src="library-logo.jpg" alt="Logo" style="height:50px; width:auto">
+                <div>
+                    <h2 style="margin:0; color:#2c3e50">ScholarSync Library</h2>
+                    <small style="color:#666">Digital Catalogue System</small>
+                </div>
+            </div>
+            <div>
+                Welcome, <span id="userName"></span>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Admin Add Book Form -->
+        <div id="adminPanel" style="display:none" class="box">
+            <h3 style="color:#2c3e50">📖 Add New Book</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <input type="text" id="bookTitle" placeholder="Book Title">
+                <input type="text" id="bookAuthor" placeholder="Author">
+                <input type="text" id="bookISBN" placeholder="ISBN">
+                <input type="text" id="bookCategory" placeholder="Category">
+            </div>
+            <button onclick="addBook()" style="margin-top:10px">Add Book</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search books..." style="flex:1">
+            <button onclick="searchBooks()">Search</button>
+            <button onclick="loadBooks()">Show All</button>
+        </div>
+
+        <!-- Books List -->
+        <h3 style="color:#2c3e50; border-bottom:2px solid #4a90e2; padding-bottom:10px">
+            📚 Book Catalogue
+        </h3>
+        <div id="booksList" class="books-grid"></div>
+
+        <!-- Edit Modal -->
+        <div id="editModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;z-index:1000">
+            <div class="box" style="width:400px">
+                <h3>Edit Book</h3>
+                <input type="hidden" id="editId">
+                <input type="text" id="editTitle" placeholder="Title">
+                <input type="text" id="editAuthor" placeholder="Author">
+                <input type="text" id="editISBN" placeholder="ISBN">
+                <input type="text" id="editCategory" placeholder="Category">
+                <select id="editAvailable">
+                    <option value="true">Available</option>
+                    <option value="false">Not Available</option>
+                </select>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button onclick="updateBook()">Save Changes</button>
+                    <button onclick="closeEdit()" style="background:#666">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Borrowed Books -->
+        <div id="borrowedSection">
+            <h3 style="color:#2c3e50; border-bottom:2px solid #4a90e2; padding-bottom:10px">
+                📖 My Borrowed Books
+            </h3>
+            <div id="borrowedList" class="books-grid"></div>
+        </div>
+        
+        <!-- Footer -->
+        <div style="text-align:center; margin-top:40px; padding:20px; color:#666; font-size:14px">
+            <hr style="margin:30px 0; border:none; border-top:1px solid #eee">
+            <p>ScholarSync Digital Library System &copy; 2024</p>
+            <p>University Library Management | Version 1.0</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
